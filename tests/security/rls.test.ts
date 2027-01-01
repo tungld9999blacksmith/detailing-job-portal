@@ -48,6 +48,13 @@ const anon = createClient(
   { auth: { persistSession: false } },
 );
 
+// Positive control: proves the tables work and only anon is blocked
+const service = createClient(
+  process.env.SUPABASE_URL!,
+  process.env.SUPABASE_SECRET_KEY!,
+  { auth: { persistSession: false } },
+);
+
 for (const table of TABLES) {
   test(`anon cannot read ${table}`, async () => {
     const { data, error } = await anon.from(table).select("*").limit(1);
@@ -59,5 +66,10 @@ for (const table of TABLES) {
   test(`anon cannot insert into ${table}`, async () => {
     const {error} = await anon.from(table).insert(SAMPLE_RECORDS[table]);
     assert.equal(error?.code, "42501", `anon can insert into ${table}`);
+  });
+
+  test(`service role can read ${table}`, async () => {
+    const { error } = await service.from(table).select("*").limit(1);
+    assert.equal(error, null, `service role was blocked on ${table}`);
   });
 }
