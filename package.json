@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test:security": "node --env-file=.env.local --test tests/security/*.test.ts"
@@ -12,8 +12,10 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
     "next": "15.5.31",
+    "otpauth": "^9.6.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "resend": "^6.51.3",
     "server-only": "^0.0.1"
   },
   "devDependencies": {

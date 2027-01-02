@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 
 const TABLES = [
   "customers", "staff", "otp_codes", "quotes",
-  "jobs", "invoices", "xero_tokens", "webhook_events",
+  "jobs", "invoices", "xero_tokens", "webhook_events", "sessions"
 ];
 
 // IDs from supabase/seed.sql, so foreign keys point to existing rows
@@ -39,6 +39,11 @@ const SAMPLE_RECORDS: Record<string, Record<string, unknown>> = {
     source: "xero",
     event_key: "rls-test-event",
     payload: { test: true },
+  },
+  sessions: {
+    token_hash: "fake-token-hash",
+    customer_id: SEED_CUSTOMER_ID,
+    expires_at: "2030-01-01T00:00:00Z",
   },
 };
 
